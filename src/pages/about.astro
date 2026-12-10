@@ -20,6 +20,19 @@ import { site } from "../config/site";
       {site.name}は、かながわ終活ナビが運営する、神奈川県の終活分野に特化した独立系の比較・情報メディアです。特定の事業者・団体には属さず、中立の立場で情報をまとめています。当サイトは情報提供を目的とし、掲載事業者のサービスを保証するものではありません。
       広告の扱いは<a href="/ihin-seiri/disclosure/">広告・PR表記ポリシー</a>をご覧ください。
     </p>
+
+    <h2 style="margin-top:44px">編集方針と情報源</h2>
+    <dl class="policy">
+      <dt>編集方針</dt>
+      <dd>当サイトは特定の事業者・団体に属さず、中立の立場で神奈川県の遺品整理・生前整理サービスを比較・紹介します。比較表は編集部が作成した中立情報で、掲載順はランキングや料金、有料掲載の有無とは関係ありません。</dd>
+      <dt>情報源と更新</dt>
+      <dd>掲載する料金・対応エリア・資格などは、各事業者の公式サイトの公開情報（2026年6月時点）をもとに編集部が整理しています。内容は変更される場合があるため、最終的な料金・条件は各事業者への見積もりでご確認ください。情報は随時見直しています。</dd>
+      <dt>掲載基準</dt>
+      <dd>神奈川県内で遺品整理・生前整理に対応し、必要な許可や連絡先を公開している事業者を中心に掲載しています。</dd>
+      <dt>広告・収益について</dt>
+      <dd>当サイトは事業者からの有料掲載（広告）により運営しています。有料掲載には「広告」「PR」と明示し、中立の比較情報とは区別しています。くわしくは<a href="/ihin-seiri/disclosure/">広告・PR表記ポリシー</a>をご覧ください。</dd>
+    </dl>
+
   </section>
 </BaseLayout>
 
@@ -27,4 +40,7 @@ import { site } from "../config/site";
   .info { border-collapse: collapse; width: 100%; }
   .info th, .info td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .info th { width: 30%; color: var(--ink-soft); font-weight: 700; white-space: nowrap; }
+  .policy { margin: 16px 0 0; }
+  .policy dt { font-family: var(--font-serif); font-weight: 700; color: var(--ink); margin-top: 18px; }
+  .policy dd { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.96rem; line-height: 1.8; }
 </style>

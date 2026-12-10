@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: "対応エリアはどこですか？",
-    a: "本サイトでは神奈川県を「横浜・川崎」「湘南（鎌倉〜平塚）」「県央（厚木・海老名・伊勢原）」「西湘（大磯以西）」の4区分に分けて、エリアごとに事業者を比較できます。",
+    a: `本サイトでは神奈川県を${site.regions.map((r) => `「${r.name}」`).join("")}の${site.regions.length}区分に分けて、エリアごとに事業者を比較できます。`,
   },
   {
     q: "比較表の掲載順はランキングですか？",
@@ -42,7 +42,10 @@ const faqJsonLd = {
 };
 ---
 
-<BaseLayout>
+<BaseLayout
+  title="神奈川の遺品整理・生前整理 業者比較【2026年版】"
+  description="神奈川県（横浜・川崎／横須賀・三浦／湘南／県央／西湘）の遺品整理・生前整理の業者を、対応エリア・料金目安・資格で比較。費用相場や業者の選び方、トラブル対策も解説する中立の情報サイトです。"
+>
   <!-- ヒーロー -->
   <section class="hero">
     <div class="wrap">
@@ -81,7 +84,7 @@ const faqJsonLd = {
     <h2>神奈川県の遺品整理・生前整理サービス比較</h2>
     <p class="muted intro">
       対応エリアを<strong>{site.regions.length}区分</strong>に分けて一覧にしました。お住まいの地域から比較できます。
-      掲載順は登録順で、ランキングや優劣を示すものではありません。
+      掲載順は事業者名の五十音順で、ランキングや優劣・料金とは関係ありません。
       実際の料金・対応可否は各事業者にご確認ください。
     </p>
 
@@ -98,6 +101,40 @@ const faqJsonLd = {
     </ul>
 
     <ComparisonTable />
+  </section>
+
+  <!-- 料金の目安と業者の選び方（意思決定の補助＋既存記事への内部リンク） -->
+  <section id="guide" class="section wrap">
+    <p class="eyebrow">GUIDE</p>
+    <h2>料金の目安と、後悔しない業者の選び方</h2>
+    <p class="muted intro">
+      遺品整理は「何にいくらかかるのか」が分かりにくく、業者ごとに金額も対応も差が出ます。
+      依頼の前に、費用の決まり方・業者の見極め方・起こりがちなトラブル・手続きとの関係を押さえておくと安心です。
+      くわしくは各記事で解説しています。
+    </p>
+    <ul class="cards">
+      <li><a href="/ihin-seiri/articles/ihin-seiri-hiyou-uchiwake/">
+        <span class="cat">費用</span>
+        <span class="ttl">遺品整理の費用は何で決まる？見積もり内訳の見方</span>
+        <span class="muted">間取り・物量・作業人数・搬出のしやすさなど、料金を左右する要素と見積書の見方。</span>
+      </a></li>
+      <li><a href="/ihin-seiri/articles/ihin-gyosha-erabikata/">
+        <span class="cat">選び方</span>
+        <span class="ttl">失敗しない遺品整理業者の選び方｜7つのチェックポイント</span>
+        <span class="muted">書面見積・追加料金の有無・許可や遺品整理士の在籍など、依頼前に確認したい点。</span>
+      </a></li>
+      <li><a href="/ihin-seiri/articles/ihin-seiri-trouble-kaihi/">
+        <span class="cat">注意</span>
+        <span class="ttl">遺品整理でよくあるトラブルと、その防ぎ方</span>
+        <span class="muted">高額請求・不法投棄・見積後の増額など、起こりがちなトラブルと対策。</span>
+      </a></li>
+      <li><a href="/ihin-seiri/articles/souzoku-houki-ihin-seiri/">
+        <span class="cat">手続き</span>
+        <span class="ttl">相続放棄を考えているなら遺品整理は待って</span>
+        <span class="muted">処分してよい物・ダメな物と、3ヶ月の期限。相続との関係を先に確認。</span>
+      </a></li>
+    </ul>
+    <p style="margin-top:20px"><a href="/ihin-seiri/articles/">記事一覧をすべて見る →</a></p>
   </section>
 
   <!-- よくある質問（FAQ構造化データつき） -->
