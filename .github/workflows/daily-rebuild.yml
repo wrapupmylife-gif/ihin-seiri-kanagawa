@@ -24,11 +24,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 空コミットを作成して Cloudflare の再デプロイをトリガー
+      - name: 空コミットを作成して Cloudflare の再デプロイをトリガー（競合してもリトライ）
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # 念のため最新化してから空コミット（非fast-forwardでの失敗を防ぐ）
-          git pull --rebase origin main || true
-          git commit --allow-empty -m "chore: 日次リビルド（日付公開の反映）"
-          git push
+          # 一時的な競合(non-fast-forward)で失敗しないよう、最新tipに合わせて空コミット→pushを最大5回リトライ
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            git commit --allow-empty -m "chore: 日次リビルド（日付公開の反映）"
+            if git push origin HEAD:main; then
+              echo "pushed on attempt $i"; exit 0
+            fi
+            echo "push rejected, retry $i..."; sleep 5
+          done
+          echo "push failed after 5 attempts"; exit 1
