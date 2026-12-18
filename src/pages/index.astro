@@ -103,6 +103,17 @@ const faqJsonLd = {
     <ComparisonTable />
   </section>
 
+  <!-- 掲載希望の事業者さま向けCTA -->
+  <section class="wrap" style="margin:0 auto 8px">
+    <div class="partner-cta">
+      <div>
+        <p class="partner-cta__ttl">この比較表に掲載しませんか？</p>
+        <p class="muted partner-cta__sub">遺品整理・生前整理の事業者さま向け。創刊メンバーは各分野 先着3社・2027年3月末まで無料で掲載いただけます。</p>
+      </div>
+      <a class="btn" href="/ihin-seiri/advertise/">掲載のご案内を見る →</a>
+    </div>
+  </section>
+
   <!-- 料金の目安と業者の選び方（意思決定の補助＋既存記事への内部リンク） -->
   <section id="guide" class="section wrap">
     <p class="eyebrow">GUIDE</p>
@@ -263,4 +274,14 @@ const faqJsonLd = {
   .cards a { display: block; padding: 20px; text-decoration: none; }
   .cat { font-size: 0.74rem; color: var(--sei); font-weight: 700; letter-spacing: 0.08em; }
   .ttl { display: block; font-family: var(--font-serif); font-size: 1.08rem; color: var(--ink); margin: 6px 0 8px; line-height: 1.5; }
+
+  .partner-cta {
+    background: var(--paper-deep); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px 24px; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 16px;
+  }
+  .partner-cta > div { flex: 1 1 300px; }
+  .partner-cta__ttl { font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink); margin: 0 0 4px; font-weight: 700; }
+  .partner-cta__sub { margin: 0; font-size: 0.9rem; }
+  .partner-cta .btn { flex: none; }
 </style>
